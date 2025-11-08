@@ -26,6 +26,7 @@ class Main {
     String userInput;
     try (Scanner scanner = new Scanner(System.in)) {
       for (int i = 0; i < MAX_CLASSES; i++) {
+        // Enter number of credits
         System.out.print(
           "Enter the number of credits of the class or quit to quit: "
         );
@@ -42,11 +43,12 @@ class Main {
           continue;
         }
 
+        // Enter grade
         while (true) {
           System.out.print("Enter the grade you got: ");
           userInput = scanner.nextLine();
 
-          Double result = gradeMapping.get(userInput);
+          Double result = gradeMapping.get(userInput.toUpperCase());
           if (result != null) {
             grades[i] = result;
             break;
@@ -55,6 +57,7 @@ class Main {
           }
         }
 
+        // Notify user so they aren't surprised
         if (i == MAX_CLASSES - 1) {
           System.out.println("Max classes reached.");
         }
